@@ -18,15 +18,14 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import html
+import os
 import re
 import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-CAROUSELS_ROOT = Path(
-    "/Users/Zlatismac/Desktop/my-second-brain/wiki/minimal/carousels"
-)
+CAROUSELS_ROOT = Path(os.environ.get("CAROUSEL_OUTPUT_DIR", "./output"))
 
 NUMBER_RE = re.compile(
     r"\b([\$€]?\d+(?:[.,]\d+)?(?:\s*[%KMBkmb])?(?:[-–]\d+(?:[.,]\d+)?(?:\s*[%KMBkmb])?)?)"
@@ -185,8 +184,8 @@ HTML_TEMPLATE = """<!doctype html>
     <div class="text-wrap">
       <div class="text">__TEXT__</div>
     </div>
-    <div class="brand-mark">MINIMAL</div>
-    <div class="link-hint">blackwolfsec.io</div>
+    <div class="brand-mark">YOUR BRAND</div>
+    <div class="link-hint">yourbrand.com</div>
   </div>
 </body>
 </html>
